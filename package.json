@@ -1,0 +1,79 @@
+{
+  "name": "resourses_lineage2",
+  "version": "1.0.0",
+  "description": "Desktop market monitor for Lineage 2 resources, parts and crafted items.",
+  "author": "local",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "desktop": "concurrently -k \"vite\" \"wait-on http://localhost:5177 && electron .\"",
+    "icons:download": "node scripts/download-icons.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:validate:strict": "node scripts/validate-data.mjs --strict",
+    "rulesets:diff": "node scripts/report-ruleset-diff.mjs",
+    "lu4:audit": "node scripts/audit-lu4-catalog.mjs",
+    "lu4:icons": "node scripts/download-lu4-audit-icons.mjs",
+    "lu4:generate": "node scripts/generate-lu4-items.mjs",
+    "lu4:recipes:audit": "node scripts/audit-lu4-recipes.mjs",
+    "lu4:recipes:generate": "node scripts/generate-lu4-recipe-patches.mjs",
+    "lu4:mechanics:generate": "node scripts/generate-lu4-mechanics.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pack": "npm run build && electron-packager . \"Lineage 2 Market Monitor\" --out=release --overwrite --prune=true --ignore=\"^/release\" --ignore=\"^/node_modules/.cache\"",
+    "pack:mac": "npm run build && electron-packager . \"Lineage 2 Market Monitor\" --platform=darwin --out=release --overwrite --prune=true --ignore=\"^/release\" --ignore=\"^/node_modules/.cache\"",
+    "pack:win": "npm run build && electron-packager . \"Lineage 2 Market Monitor\" --platform=win32 --arch=x64 --out=release --overwrite --prune=true --ignore=\"^/release\" --ignore=\"^/node_modules/.cache\"",
+    "dist": "npm run dist:mac",
+    "dist:mac": "npm run build && electron-builder --mac zip",
+    "dist:mac:dir": "npm run build && electron-builder --mac dir",
+    "dist:win": "npm run build && electron-builder --win portable --x64",
+    "dist:win:arm64": "npm run build && electron-builder --win portable --arm64"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^1.3.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^2.9.16"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "cheerio": "^1.0.0",
+    "concurrently": "^7.6.0",
+    "electron": "^22.3.27",
+    "electron-builder": "^22.14.13",
+    "electron-packager": "^15.5.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "local.resourses-lineage2.market",
+    "productName": "Lineage 2 Market Monitor",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
